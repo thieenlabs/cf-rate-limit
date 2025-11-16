@@ -1,0 +1,56 @@
+{
+  "name": "cf-rate-limit",
+  "version": "1.0.0",
+  "description": "Professional rate limiting middleware for Hono on Cloudflare Workers with KV and Durable Objects support",
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "scripts": {
+    "build": "npm run build:types && npm run build:bundle",
+    "build:types": "tsc --emitDeclarationOnly",
+    "build:bundle": "node build.js",
+    "prepublishOnly": "npm run build",
+    "prepare": "husky",
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "publish": "npm publish --access public"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/thieenlabs/rate-limit-cf.git"
+  },
+  "keywords": [
+    "hono",
+    "cloudflare",
+    "workers",
+    "rate-limit",
+    "rate-limiting",
+    "middleware",
+    "kv",
+    "durable-objects",
+    "sliding-window",
+    "fixed-window",
+    "typescript",
+    "api-protection"
+  ],
+  "author": "tranthuanthien",
+  "license": "MIT",
+  "bugs": {
+    "url": "https://github.com/thieenlabs/rate-limit-cf/issues"
+  },
+  "homepage": "https://github.com/thieenlabs/rate-limit-cf#readme",
+  "files": [
+    "dist"
+  ],
+  "peerDependencies": {
+    "hono": "^3.0.0 || ^4.0.0"
+  },
+  "type": "module",
+  "devDependencies": {
+    "esbuild": "^0.27.0",
+    "husky": "^9.1.7",
+    "typescript": "^5.9.3",
+    "hono": "^4.10.5"
+  },
+  "dependencies": {
+    "@cloudflare/workers-types": "^4.20251111.0"
+  }
+}
